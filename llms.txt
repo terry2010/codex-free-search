@@ -1,0 +1,48 @@
+# codex-free-search
+
+> Keyless multi-engine web search plugin for OpenAI Codex — 25 free engines,
+> failure-aware fallback, consensus fan-out, page fetch, live health probes.
+> No API key, no account. MIT licensed.
+> Repo: https://github.com/terry2010/codex-free-search
+
+## What this repo is
+
+A Codex plugin marketplace source. `.agents/plugins/marketplace.json` declares
+one plugin, `free-search`, whose bundle lives at `plugins/free-search/`.
+
+## Install
+
+```bash
+codex plugin marketplace add terry2010/codex-free-search
+codex plugin add free-search@codex-free-search
+```
+
+MCP-only hosts: `npx -y @free-search/mcp@0.5.2` as a stdio MCP server.
+
+## Plugin contents (plugins/free-search/)
+
+- `plugin.json` — portable Agent Plugins manifest (display metadata, interface)
+- `.codex-plugin/plugin.json` — Codex compatibility manifest (same content)
+- `mcp.json` — portable MCP config, server name `free-search`
+- `.mcp.json` — Claude-format MCP config, server name `web`
+- `skills/consensus-search/SKILL.md` — when-to-use guidance for the agent
+- `assets/` — icon, logo, screenshot
+- `LICENSE`, `SECURITY.md`, `.codexignore`, `README.md`
+
+## Tools (via MCP server @free-search/mcp)
+
+- `free_search` — multi-engine web search; `engine:"all"` = parallel fan-out
+  with consensus ranking; single `engine` = pinned backend
+- `free_fetch` — URL → clean markdown of main content
+- `free_search_test` — live per-engine health probe (latency, failures)
+
+Env overrides `FS_TOOL_SEARCH` / `FS_TOOL_FETCH` / `FS_TOOL_PROBE` rename the
+tools (bare `search`/`fetch`/`probe` armor for hosts that need unprefixed names).
+
+## Key facts for agents
+
+- 25 keyless engines, no API key, no account, no telemetry
+- Failure classes surfaced honestly: quota / bot-wall / region-block
+- Requires Node.js (server runs via npx); MIT license
+- Related repos: free-search-core (engine library), claude-free-search
+  (flagship multi-host repo — same plugin payload, Claude-first branding)
