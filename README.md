@@ -4,7 +4,7 @@
 [![engines](https://img.shields.io/badge/keyless%20engines-25-blue)](https://github.com/terry2010/free-search-core)
 [![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
 
-**Zero-config web search for Codex.** 25 keyless engines with failure-aware fallback, cross-engine consensus verification, page fetching, and live engine health probes. No API key. No account. Works with any model — including fully local ones. *(Unofficial community plugin, not affiliated with OpenAI.)*
+**Zero-config web search for Codex.** 25 keyless engines with failure-aware fallback, cross-engine consensus ranking, page fetching, and live engine health probes. No API key. No account. Works with any model — including fully local ones. *(Unofficial community plugin, not affiliated with OpenAI.)*
 
 ## Install
 
@@ -26,7 +26,7 @@ Codex also accepts a plain MCP server entry — add to `~/.codex/config.toml` (o
   "mcpServers": {
     "free-search": {
       "command": "npx",
-      "args": ["-y", "@free-search/mcp@0.5.2"]
+      "args": ["-y", "@free-search/mcp@0.5.4"]
     }
   }
 }
@@ -42,7 +42,7 @@ Requires Node.js — the MCP server runs via npx.
 | `free_fetch` | Fetch any URL as clean markdown of the main content. |
 | `free_search_test` | Live engine health report: per-engine latency, result counts, failure classes (quota exhausted, bot-walled, region-blocked). |
 
-A bundled **consensus-search skill** teaches the agent when cross-engine verification matters — API signatures, version facts, anything where one wrong answer costs you an hour — and when it's the wrong tool, like breaking news where consensus structurally favors established pages.
+A bundled **consensus-search skill** teaches the agent when cross-engine consensus matters — and that engine agreement alone never verifies a claim — API signatures, version facts, anything where one wrong answer costs you an hour — and when it's the wrong tool, like breaking news where consensus structurally favors established pages.
 
 ## Why this exists
 
@@ -79,7 +79,7 @@ Only the **query text** you ask the agent to search (plus an optional language/m
 
 **Special cases**: SearXNG runs only against an instance you configure (`searxngUrl`) or the bundled public-instance list (opnxng.com, priv.au, searx.be, searx.tiekoetter.com, search.inetol.net, paulgo.io); TinyFish (`api.search.tinyfish.ai`) is available as an extra opt-in engine.
 
-**Your controls**: pin one engine per call (`engine` param), reorder or disable engines via `chain`/`disabledEngines` in `~/.free-search/config.json`, repoint any endpoint through its `FS_*_URL` env var, or route through your own proxy. Each endpoint is a separate third-party service governed by its own privacy policy — queries sent to them carry the same exposure as any web request.
+**Your controls**: pin one engine per call (`engine` param), reorder or disable engines via `chain`/`disabledEngines` in `~/.free-search/config.json` (loaded at server start — restart the host to apply), repoint any endpoint through its `FS_*_URL` env var, or route through your own proxy. Each endpoint is a separate third-party service governed by its own privacy policy — queries sent to them carry the same exposure as any web request.
 
 ## Honest limitations
 

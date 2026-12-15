@@ -17,7 +17,7 @@ Settings → Plugins → Add plugin marketplace → `terry2010/codex-free-search
 
 ## Any MCP host (manual config)
 
-Add a stdio server entry — command `npx`, args `["-y", "@free-search/mcp@0.5.2"]`.
+Add a stdio server entry — command `npx`, args `["-y", "@free-search/mcp@0.5.4"]`.
 The bundled `plugins/free-search/mcp.json` is a ready-made entry (server name
 `free-search`, with `FS_TOOL_*` env armor for bare tool names).
 

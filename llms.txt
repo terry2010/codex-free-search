@@ -17,7 +17,7 @@ codex plugin marketplace add terry2010/codex-free-search
 codex plugin add free-search@codex-free-search
 ```
 
-MCP-only hosts: `npx -y @free-search/mcp@0.5.2` as a stdio MCP server.
+MCP-only hosts: `npx -y @free-search/mcp@0.5.4` as a stdio MCP server.
 
 ## Plugin contents (plugins/free-search/)
 
